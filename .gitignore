@@ -16,3 +16,6 @@ venv/
 
 output_notes.txt
 outputs.txt
+
+# Manual-test screenshots of Tov-Learn quizzes (personal test material)
+quiz_question_screenshots/

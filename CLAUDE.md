@@ -29,7 +29,8 @@ This file is auto-loaded by Claude Code at the start of any session in this fold
 - `service_account.json` — Google service account credentials (Sheets scope). Gitignored, never commit.
 - `backups/` — JSON snapshots (list of rows of cell values) of the Google Sheet's analysis and סיכום tabs, named `<date>_<tab>_<context>.json`. Take one before risky Sheet writes. Contains participant feedback, so it's PII and gitignored. Restoring means writing the rows back with gspread (no restore command exists yet).
 - `aggregate_cache.json` — outputs of each `aggregate` step (per-question rows + merged claims with participant sources, category rows/bullets) plus a SHA-256 fingerprint of the analysis-tab rows, used by `aggregate --from`. Contains feedback text: PII, gitignored. Safe to delete; the next full `aggregate` recreates it.
-- `.gitignore` — excludes `.env`, `service_account.json`, `sync_state.json`, `feedbacks.csv`, `backups/`, `aggregate_cache.json`.
+- `.gitignore` — excludes `.env`, `service_account.json`, `sync_state.json`, `feedbacks.csv`, `backups/`, `aggregate_cache.json`, `quiz_question_screenshots/`.
+- `quiz_question_screenshots/` — the author's screenshots of Tov-Learn quiz questions from the manual test of the Tov-Learn branch (one subfolder per quiz). Personal test material, gitignored.
 - `output_notes.txt`, `outputs.txt` — old scratch/output files, not part of the current pipeline.
 
 **External systems (not secret, safe to keep here):**
