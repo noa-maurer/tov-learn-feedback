@@ -214,8 +214,10 @@ def call_api(system_prompt: str, user_prompt: str, json_mode: bool = False,
              temperature: float | None = None) -> str:
     if temperature is None:
         temperature = 0.0 if json_mode else 0.3   # JSON = merge/classify: favor stability
-    from google.genai.errors import ClientError
-    for attempt in range(4):
+    from google.genai.errors import ClientError, ServerError
+    overloaded_waits = [30, 60, 120, 240]   # 503 "high demand": wait longer each time
+    attempt = 0
+    while True:
         try:
             response = client.models.generate_content(
                 model=MODEL,
@@ -229,11 +231,19 @@ def call_api(system_prompt: str, user_prompt: str, json_mode: bool = False,
             time.sleep(4)   # proactive throttle — stays under 15 RPM free-tier limit
             return response.text
         except ClientError as e:
-            if e.status_code == 429 and attempt < 3:
+            if e.code == 429 and attempt < 3:
                 # Parse "Please retry in X.Xs" from the error message
                 m = re.search(r'retry in (\d+(?:\.\d+)?)', str(e))
                 wait = float(m.group(1)) + 3 if m else 20
                 print(f"  ⏳ rate limit — ממתין {wait:.0f} שניות ומנסה שוב...")
+                time.sleep(wait)
+                attempt += 1
+            else:
+                raise
+        except ServerError as e:
+            if e.code == 503 and overloaded_waits:
+                wait = overloaded_waits.pop(0)
+                print(f"  ⏳ המודל עמוס (503) — ממתין {wait} שניות ומנסה שוב...")
                 time.sleep(wait)
             else:
                 raise
