@@ -93,5 +93,14 @@ This project is moved between machines via USB drive (whole folder, including `.
   - **Hook tests in the repo:** `tests/test_hooks.py` has 51 cases on main and 43 on no-order, and CI got a `windows-latest` job (`e1a4369` / `fa4118e`). Both CI checks pass. CI warns that Node.js 20 is deprecated for `actions/checkout@v4` / `setup-python@v5`, which come from master's job; this is left to the maintainers.
   - **Pushed:** both branches went to `fork` after a secret check. PR #19 (https://github.com/TovTechOrg/Tov-learn/pull/19) goes from the fork's main branch to `TovTechOrg:master`. The description is in `AI Engineer/PR-description.md`, and the handover notes, posted as a PR comment, are in `AI Engineer/handover-notes.md`.
   - **Still open:**
-    - Watch the PR for mentor comments until 2026-11-30.
+    - ~~Watch the PR for mentor comments until 2026-11-30.~~ Done: see the next entry.
     - Before the last session ends, delete this project's session transcript and the two Claude scratch folders under `AppData\Local\Temp\claude` that belong to this project. They may contain participant data.
+- **2026-11-27 → 11-30 — PR #19 review fixes, then MERGED:** a maintainer review asked for fixes. To-do list and a per-fix log (issue / fix / limitations / status) are in `AI Engineer/PR-review-fixes.md`.
+  - **Fixed on both branches and pushed:**
+    - the two new hooks now use `master`'s shell form and `command -v powershell … || exit 0` guard, so they skip silently on Mac/Linux; `order.md` makes Claude check the order itself there; the PostToolUse hook starts PowerShell only for lesson scripts
+    - the paid-exercise contradiction: `COURSE.md`, `exercises.md` and the 2.1/2.2/2.5 exercise files no longer send learners to a mentor
+    - the escape-sequence example in `learn.md`/`quiz.md` (it had been decoded into the letter)
+    - the stuck hook ignores error words inside pasted program output
+  - **Checked live** in Claude Code (Windows with Git Bash, test learner): both new hooks worked. Not checked live: Mac, Linux, Windows without Git Bash.
+  - **Not done, left to the maintainers (author's decision, no time to test):** tighter wording in `learn.md`/`teaching.md`, and one more full manual run.
+  - **Result:** the maintainer approved, and PR #19 was merged into `TovTechOrg:master` (merge commit `bac7e86`). The team said it has fixed, or will fix, most remaining minor issues. No further PR work is needed.
